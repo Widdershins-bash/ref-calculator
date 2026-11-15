@@ -1,11 +1,20 @@
 # project: REF and RREF calculator -- receive matrix A and return rref(A)
 from matrix import Matrix
+from random import randint
 
-specific_test: list[list[float]] = [[0.1, 0.2, 0.3], [0.3, 0.6, 0.9], [1, 0, 1]]
+
+def create_random_matrix(rows: int = 10, columns: int = 10, zero_salt: bool = True) -> list[list[float]]:
+    rand_matrix: list[list[float]] = [[randint(-99, 99) for _ in range(columns)] for _ in range(rows)]
+    if zero_salt:
+        # convert ~ 1/3 of entries into zeros
+        for _ in range((rows * columns) // 3):
+            rand_matrix[randint(0, rows - 1)][randint(0, columns - 1)] = 0
+
+    return rand_matrix
 
 
 def main() -> None:
-    A: Matrix = Matrix(specific_test)
+    A: Matrix = Matrix(create_random_matrix(randint(5, 9), randint(6, 11)))
 
     print(f"Matrix A:\n{A}")
     print(f"ref(A):\n{A.ref()}")
