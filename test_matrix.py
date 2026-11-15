@@ -17,9 +17,6 @@ RREF_CASES = [
 ]
 
 
-# TODO: write your test functions below
-
-
 # very generalized for now
 @pytest.mark.parametrize("name, given, expected", RREF_CASES, ids=[case[0] for case in RREF_CASES])
 def test_rref(name, given, expected):
