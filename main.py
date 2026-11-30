@@ -14,11 +14,14 @@ def create_random_matrix(rows: int = 10, columns: int = 10, zero_salt: bool = Tr
 
 
 def main() -> None:
-    A: Matrix = Matrix(create_random_matrix(randint(5, 9), randint(6, 11)))
+    big: tuple[int, int] = (100, 100)
+    dimensions: tuple[int, int] = (randint(5, 9), randint(6, 11))
+    A: Matrix = Matrix(create_random_matrix(*dimensions))
 
     print(f"Matrix A:\n{A}")
     print(f"ref(A):\n{A.ref()}")
     print(f"rref(A):\n{A.rref()}")
+    print(f"\nMATRIX DIMENSIONS: {", ".join(map(str, dimensions))}")
 
 
 if __name__ == "__main__":
